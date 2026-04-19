@@ -1,0 +1,21 @@
+node_modules/
+.env
+.DS_Store
+npm-debug.log*
+
+# OS/editor
+Thumbs.db
+.vscode/
+
+# Local app data and generated downloads
+data/settings.json
+downloads_test/
+
+# Download engine binaries
+bin/
+
+# Temporary/debug artifacts
+*-player-script.js
+
+# Logs
+*.log

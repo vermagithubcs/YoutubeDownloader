@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YouTube Downloader Pro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Sora:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    <div class="noise-layer"></div>
+
+    <main class="app-shell">
+      <header class="hero">
+        <p class="badge">FULL STACK YOUTUBE DOWNLOADER</p>
+        <h1>Download YouTube to MP4 or MP3 in one click.</h1>
+        <p class="subtitle">
+          Paste your URL, choose quality, and your file is saved directly in your
+          Downloads folder.
+        </p>
+        <div class="hero-tips">
+          <span>Step 1: Paste URL</span>
+          <span>Step 2: Analyze</span>
+          <span>Step 3: Download</span>
+        </div>
+      </header>
+
+      <section class="card url-card">
+        <div class="section-head">
+          <h2>1) Paste YouTube URL</h2>
+          <p>Use full link or short link. Example: youtu.be/...</p>
+        </div>
+        <label for="videoUrl">Video Link</label>
+        <div class="url-row">
+          <input
+            id="videoUrl"
+            type="url"
+            placeholder="https://www.youtube.com/watch?v=..."
+          />
+          <button id="analyzeBtn" class="primary">Analyze Video</button>
+        </div>
+        <div class="inline-actions">
+          <button id="pasteBtn" type="button" class="secondary">Paste</button>
+          <button id="clearBtn" type="button" class="ghost">Clear</button>
+        </div>
+      </section>
+
+      <section class="card settings-card">
+        <div class="section-head">
+          <h2>2) Choose Save Location</h2>
+          <p>This path is saved and reused when app restarts.</p>
+        </div>
+        <label for="downloadPath">Save Folder (File Explorer path)</label>
+        <div class="url-row">
+          <input
+            id="downloadPath"
+            type="text"
+            placeholder="C:\\Users\\YourName\\Downloads\\YtDownloader"
+          />
+          <button id="savePathBtn" class="secondary">Save Folder</button>
+        </div>
+      </section>
+
+      <section id="videoPreview" class="card preview hidden">
+        <img id="thumb" alt="Video thumbnail" />
+        <div class="preview-meta">
+          <h2 id="title">Video title</h2>
+          <p id="author"></p>
+          <p id="length"></p>
+        </div>
+      </section>
+
+      <section class="formats-grid">
+        <article class="card format-card">
+          <div class="section-head compact">
+            <h2>3) Download as MP4</h2>
+          </div>
+          <h3>MP4 Video</h3>
+          <p>Best for watching offline with video + audio.</p>
+          <label for="mp4Quality">Quality</label>
+          <select id="mp4Quality">
+            <option value="highest">Highest (auto)</option>
+            <option value="720p">720p</option>
+            <option value="480p">480p</option>
+            <option value="360p">360p</option>
+          </select>
+          <button id="downloadMp4" class="primary" disabled>Download MP4</button>
+        </article>
+
+        <article class="card format-card">
+          <div class="section-head compact">
+            <h2>4) Download as MP3</h2>
+          </div>
+          <h3>MP3 Audio</h3>
+          <p>Best for music, podcasts, and voice listening.</p>
+          <label for="mp3Quality">Bitrate</label>
+          <select id="mp3Quality">
+            <option value="320">320 kbps</option>
+            <option value="192" selected>192 kbps</option>
+            <option value="128">128 kbps</option>
+          </select>
+          <button id="downloadMp3" class="primary" disabled>Download MP3</button>
+        </article>
+      </section>
+
+      <section id="status" class="card status hidden"></section>
+
+      <section id="progressPanel" class="card progress hidden">
+        <div class="progress-header">
+          <h3 id="progressTitle">Download Progress</h3>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="progress-bar-wrap">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+        <p id="progressText" class="progress-text">Waiting...</p>
+      </section>
+
+      <section class="card history-card">
+        <div class="history-top">
+          <h3>Download History</h3>
+          <button id="refreshHistoryBtn">Refresh</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

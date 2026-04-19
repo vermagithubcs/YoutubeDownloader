@@ -1,0 +1,26 @@
+{
+  "name": "youtube-downloader-pro",
+  "version": "1.0.0",
+  "description": "Full-stack YouTube downloader web app (MP4 + MP3) with quality selection and modern UI",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "youtube",
+    "downloader",
+    "mp4",
+    "mp3",
+    "express"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "ffmpeg-static": "^5.2.0",
+    "sanitize-filename": "^1.6.3",
+    "yt-dlp-wrap": "^2.3.12"
+  }
+}
